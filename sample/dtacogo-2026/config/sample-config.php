@@ -26,11 +26,6 @@
 			"SetTaskComplete",
 			"Wait",
 		];
-	$ROUTE_PARAMETERS_FIXED['CreateTask']['cleanupOperations'] = [
-			"DeleteCredentialsFile",
-			"DeleteTaskFile",
-		];
-
 	$ROUTE_PARAMETERS_FIXED['ExistingProjectTask']['taskOperations'] = [
 			"ValidateCredentialsFile",
 			"StartProject",
@@ -42,7 +37,12 @@
 			"SetTaskComplete",
 			"Wait",
 		];
-	$ROUTE_PARAMETERS_FIXED['ExistingProjectTask']['cleanupOperations'] = $ROUTE_PARAMETERS_FIXED['CreateTask']['cleanupOperations'];
+	$ROUTE_PARAMETERS_FIXED['GetAvailableProjectsForTask']['taskOperations'] = ["ValidateCredentialsFile","GetAvailableProjects"];
+
+        $ROUTE_PARAMETERS_FIXED['.*Task']['cleanupOperations'] = [
+                        "DeleteCredentialsFile",
+                        "DeleteTaskFile",
+                ];
 
 	//Wait times set for a longer time
 	$ROUTE_PARAMETERS_DEFAULT['CreateTask']['waitTime'] = 1123200;
