@@ -13,11 +13,11 @@
 		}
 
 		public function getTitle() {
-			return 'DTaCoGo Existing Model';
+			return 'DT-aCoGo Existing Model';
 		}
 
 		public function getDescription() {
-			return 'Start and run an existing Digital Twin for the DTaCoGo Open Urban Platform connection project';
+			return 'Start and run an existing Digital Twin for the DT-aCoGo Open Urban Platform connection project';
 		}
 
 		public function getParameterDefinitions() {

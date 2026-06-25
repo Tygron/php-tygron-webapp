@@ -13,11 +13,11 @@
 		}
 
 		public function getTitle() {
-			return 'DTaCoGo Available Projects';
+			return 'DT-aCoGo Available Projects';
 		}
 
 		public function getDescription() {
-			return 'Obtain a list of existing Digital Twins for the DTaCoGo Open Urban Platform connection project';
+			return 'Obtain a list of existing Digital Twins for the DT-aCoGo Open Urban Platform connection project';
 		}
 
 		public function getParameterDefinitions() {

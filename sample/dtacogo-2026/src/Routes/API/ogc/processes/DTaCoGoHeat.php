@@ -13,11 +13,11 @@
 		}
 
 		public function getTitle() {
-			return 'DTaCoGo Heat Calculation';
+			return 'DT-aCoGo Heat Calculation';
 		}
 
 		public function getDescription() {
-			return 'Run a heat calculation on a provided location for the DTaCoGo Open Urban Platform connection project';
+			return 'Run a heat calculation on a provided location for the DT-aCoGo Open Urban Platform connection project';
 		}
 
 		public function getParameterDefinitions() {

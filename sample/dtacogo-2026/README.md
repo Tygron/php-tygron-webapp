@@ -1,6 +1,6 @@
-## DTaCoGo ##
+## DT-aCoGo ##
 
-This sample was created as part of the DTaCoGo Project of 2026, in which a connection between the Open Urban Platform and the Tygron Platform was created by a OGC API Processes standard inspired API endpoint.
+This sample was created as part of the DT-aCoGo Project of 2026, in which a connection between the Open Urban Platform and the Tygron Platform was created by a OGC API Processes standard inspired API endpoint.
 
 The configuration file is a sample containing the kind of setup required for multi-party context running, along with the operation sequence of intended jobs.
 
