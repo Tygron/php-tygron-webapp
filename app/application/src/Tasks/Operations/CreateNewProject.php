@@ -81,7 +81,8 @@
 		public function getNewProjectName( \Tasks\Task $task ) {
 			$newProjectName = $task->getData( SELF::$PROJECT_NAME ) ?? '';
 			if ( empty($newProjectName) ) {
-				$newProjectName = 'a-'.preg_replace('/[^0-9]+/', '', $task->getTaskName());
+				$taskName = substr( $task->getTaskName(), 0, strlen('2026-01-01-12-00-00') );
+				$newProjectName = 'a-'.preg_replace('/[^0-9]+/', '', $taskName);
 				$this->setNewProjectName( $task, $newProjectName );
 			}
 			return $newProjectName;
