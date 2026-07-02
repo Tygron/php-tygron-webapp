@@ -104,6 +104,7 @@
 		}
 
 		public static function generateTaskName( string $providedName = null, int $randomCharacters = 0 ) {
+			//TODO: Review when random chars required, name applied
 			if ( is_null($providedName) ) {
 				return null;
 			}
