@@ -7,9 +7,10 @@ RUN apt-get install -y \
   && docker-php-ext-install zip
 
 RUN apt-get update && apt-get install -y \
-    imagemagick libmagickwand-dev --no-install-recommends \
-    && pecl install imagick \
-    && docker-php-ext-enable imagick
+    imagemagick libmagickwand-dev --no-install-recommends 
+#    imagemagick libmagickwand-dev --no-install-recommends \
+#    && pecl install imagick \
+#    && docker-php-ext-enable imagick
 
 RUN apt-get update && apt-get install -y python3 python3-pip
 
