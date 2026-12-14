@@ -83,7 +83,7 @@
 		public function getLogs() {
 			return $this->logs;
 		}
-		public function logMessage( \Tasks\Task $task = null, string|array $message) {
+		public function logMessage( ?\Tasks\Task $task, string|array $message ) {
 			if ( !is_null($task) ) {
 				$this->logMessageTask($task, $message);
 			}

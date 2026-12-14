@@ -32,11 +32,11 @@
 			return \Tasks\Task::list($this->getRequestContext());
 		}
 
-		protected function getJobStatus( string $jobId = null ) {
+		protected function getJobStatus( ?string $jobId = null ) {
 			return $this->getJobSpecifics($jobId, 'status');
 		}
 
-		protected function getJobSpecifics( string $jobId = null, string $action = null ) {
+		protected function getJobSpecifics( ?string $jobId = null, ?string $action = null ) {
 			$task = $this->getJobData($jobId);
 
 			switch( $action ) {

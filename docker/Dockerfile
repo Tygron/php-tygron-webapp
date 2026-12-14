@@ -1,4 +1,4 @@
-FROM php:8.2-apache
+FROM php:8.5-apache
 
 RUN apt-get update
 RUN apt-get install -y \

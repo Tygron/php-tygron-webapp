@@ -11,7 +11,7 @@
                                 ];
 			return $success;
                 }
-                protected function returnError($content=null, \Throwable|string $exception=null) {
+                protected function returnError($content=null, \Throwable|string|null $exception=null) {
 			global $DEBUG_EXCEPTIONS;
 			if ( ($content instanceof \Throwable) && is_null($exception) ) {
 				$exception = $content;

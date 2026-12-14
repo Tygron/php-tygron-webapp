@@ -114,7 +114,7 @@
 			$injections = [];
 			foreach ( $rulesSet as $key => $rules ) {
 				$inputValue = $this->getInputForInjection($key);
-				if ( array_key_exists($inputValue, $rules) ) {
+				if ( (!is_null($inputValue)) && array_key_exists($inputValue, $rules) ) {
 					$injections = array_merge($injections, $rules[$inputValue]);
 				}
 			}
@@ -122,7 +122,7 @@
 			return $injections;
 		}
 
-		private function getRulesSetForParameters ( array $parameterSet, string $parameterSetName = null ) {
+		private function getRulesSetForParameters ( array $parameterSet, ?string $parameterSetName = null ) {
 			$parameterSetName ??= $this->getParameterSetName();
 			$reservedParameterKeys = ['*',$parameterSetName];
 
@@ -156,7 +156,7 @@
 			}
 		}
 
-		protected function getRequestedFormat(string $format = null) {
+		protected function getRequestedFormat(?string $format = null) {
 			if ( is_null($format) ) {
 				return $this->routeFormat;
 			}
@@ -188,7 +188,7 @@
 			return $this->name();
 		}
 
-		protected function getRenderableNames( string|array $assetNames = null ) {
+		protected function getRenderableNames( string|array|null $assetNames = null ) {
 			if ( is_null($assetNames) ) {
 				$assetNames = $this->getRenderableDefaultNames();
 			}
@@ -203,7 +203,7 @@
 			return $assetNames;
 		}
 
-		protected function getRenderable( string $assetName = null, array|null $data = null ) {
+		protected function getRenderable( string|null $assetName = null, array|null $data = null ) {
 			$assetNames = $this->getRenderableNames( $assetName );
 			$asset = \Assets\AssetReader::getAsset(
 					$assetNames,
