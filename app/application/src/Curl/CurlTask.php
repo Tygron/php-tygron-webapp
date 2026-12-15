@@ -66,7 +66,7 @@
 			return $this;
 		}
 
-		public function setDataType( string $dataType = null ) {
+		public function setDataType( ?string $dataType = null ) {
 			$this->dataType = $dataType;
 		}
 
