@@ -180,22 +180,22 @@
 			return false;
 		}
 
-		public function getRenderableParameterDefinitions(array $definitions = null) {
+		public function getRenderableParameterDefinitions(?array $definitions = null) {
 			$definitions = $definitions ?? $this->getParameterDefinitions();
 			return $this->getRenderableDefinitions($definitions);
 		}
 
-		public function getOGCParameterDefinitions(array $definitions = null) {
+		public function getOGCParameterDefinitions(?array $definitions = null) {
 			$definitions = $definitions ?? $this->getParameterDefinitions();
 			return $this->getOGCDefinitions($definitions);
 		}
 
-		public function getRenderableOutputDefinitions(array $definitions = null) {
+		public function getRenderableOutputDefinitions(?array $definitions = null) {
 			$definitions = $definitions ?? $this->getOutputDefinitions();
 			return $this->getRenderableDefinitions($definitions);
 
 		}
-		public function getOGCOutputDefinitions(array $definitions = null) {
+		public function getOGCOutputDefinitions(?array $definitions = null) {
 			$definitions = $definitions ?? $this->getOutputDefinitions();
 			return $this->getOGCDefinitions($definitions);
 		}
@@ -233,7 +233,7 @@
 			return $definitions;
 		}
 
-		public function getFixedDefinitions(array $definitions = null) {
+		public function getFixedDefinitions(?array $definitions = null) {
 			//Where the definitions have a name, ensure those definitions are keyed by that name, Where they are keyed, ensure they have that as name.
 			$fixedDefinitions = [];
 			foreach ( $definitions as $key => $value ) {

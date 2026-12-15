@@ -103,7 +103,7 @@
 			return $parameters;
 		}
 
-		public static function generateTaskName( string $providedName = null, int $randomCharacters = 0 ) {
+		public static function generateTaskName( ?string $providedName = null, int $randomCharacters = 0 ) {
 			//TODO: Review when random chars required, name applied
 			if ( is_null($providedName) ) {
 				return null;
@@ -117,7 +117,7 @@
 		}
 
 
-		public static function normalizeCredentials( string|bool $useDefaultCredentials = false, string $username = null, string $password = null, string $mfa = null, string $platform = null ) {
+		public static function normalizeCredentials( string|bool $useDefaultCredentials = false, ?string $username = null, ?string $password = null, ?string $mfa = null, ?string $platform = null ) {
 			try {
 				TaskCredentials::validateCredentials($useDefaultCredentials, $platform, $username, $password);
 			} catch (\Throwable $e) {
@@ -140,14 +140,14 @@
 			throw new \Exception('Credentials required: username, password, platform');
 		}
 
-		public static function generatePlatformName( string $platformName = null) {
+		public static function generatePlatformName( ?string $platformName = null) {
 			if ( empty($platformName) ) {
 				return null;
 			}
 			return $platformName;
 		}
 
-		public static function generateTemplateName( string $templateName = null ) {
+		public static function generateTemplateName( ?string $templateName = null ) {
 			if ( empty($templateName) ) {
 				return null;
 			}
@@ -155,7 +155,7 @@
 		}
 
 
-		public static function generateLocationParameter( array $location=null, string|int|float $locationX=null, string|int|float $locationY=null ) {
+		public static function generateLocationParameter( ?array $location=null, string|int|float|null $locationX=null, string|int|float|null $locationY=null ) {
 			if ( is_array($location) ) {
 				if ( (count($location)==2) && is_numeric($location[0]) && is_numeric($location[1]) ) {
 					return [doubleval($location[0]),doubleval($location[1])];
@@ -169,7 +169,7 @@
 			return [doubleval($locationX), doubleval($locationY)];
 		}
 
-		public static function generateSizeParameter( array|string|int $size=null, string|int $sizeX=null, string|int $sizeY=null ) {
+		public static function generateSizeParameter( array|string|int|null $size=null, string|int|null $sizeX=null, string|int|null $sizeY=null ) {
 			if ( is_array($size) ) {
 				if ( (count($size)==2) && is_numeric($size[0]) && is_numeric($size[1]) ) {
 					return $size;
@@ -187,7 +187,7 @@
 			return [(int)$sizeX, (int)$sizeY];
 		}
 
-		protected static function generateOperationsList( string|array $operations = null ) {
+		protected static function generateOperationsList( string|array|null $operations = null ) {
 			if (is_string($operations) && str_starts_with($operations, '[') ) {
 				$operations = json_decode($operations);
 				return $operations;

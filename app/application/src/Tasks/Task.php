@@ -141,10 +141,10 @@
 		public function setTaskName( string $taskName ) {
 			$this->data['taskName'] = $taskName;
 		}
-		public function setContextName( string $contextName = null ) {
+		public function setContextName( ?string $contextName = null ) {
 			$this->data['contextName'] = $contextName;
 		}
-		public function setSyncMode( string $syncMode = null ) {
+		public function setSyncMode( ?string $syncMode = null ) {
 			if ( is_null($syncMode) ) {
 				return;
 			}
@@ -168,7 +168,7 @@
 		public function setCrs( int|string $crs ) {
 			$this->data['crs'] = $crs;
 		}
-		public function setLocation( array $location = null ) {
+		public function setLocation( ?array $location = null ) {
 			if ( is_null($location) ) {
 				return;
 			}
@@ -181,7 +181,7 @@
 			$this->data['apiToken'] = $token;
 		}
 
-		public function setCreationTime( int $creationTime) {
+		public function setCreationTime( int $creationTime ) {
 			$this->data['creationTime'] = $creationTime;
 		}
 		public function setLastOperationTime( int $operationTime ) {
@@ -316,7 +316,7 @@
 
 
 
-		public function getData(string $key = null, $defaultReturn = null) {
+		public function getData( ?string $key = null, $defaultReturn = null ) {
 			if ( is_null($key) ) {
 				return $this->data;
 			}
@@ -417,7 +417,7 @@
 		public function getCompleted() {
 			return $this->data['completed'];
 		}
-		public function getOutput( string $key = null, $defaultValue = null ) {
+		public function getOutput( ?string $key = null, $defaultValue = null ) {
 			if ( $key === null ) {
 				return $this->data['output'];
 			}
@@ -476,7 +476,7 @@
 
 
 
-		private static function generateTaskFileName(string $taskName, string $contextName = null) {
+		private static function generateTaskFileName( string $taskName, ?string $contextName = null ) {
 			if ( !is_null($contextName) ) {
 				$taskName = $contextName.DIRECTORY_SEPARATOR.$taskName;
 			}
@@ -488,7 +488,7 @@
 		}
 
 
-		public static function load( string $taskName, string $contextName = null ) {
+		public static function load( string $taskName, ?string $contextName = null ) {
 			global $WORKSPACE_TASK_DIR;
 
 			$fileName = self::generateTaskFileName($taskName, $contextName);
@@ -507,8 +507,8 @@
 
 			\Utils\Files::writeJsonFile([$WORKSPACE_TASK_DIR, $this->getTaskFileName()], $this->getData());
 		}
-		public function move( string $taskName, string $contextName = null ) {
-			throw new \Exception( 'Moving tasks/jobs is not yet implementes' );
+		public function move( string $taskName, ?string $contextName = null ) {
+			throw new \Exception( 'Moving tasks/jobs is not yet implemented' );
 		}
 		public function delete() {
 			global $WORKSPACE_TASK_DIR;
@@ -526,7 +526,7 @@
 			}
 			return true;
 		}
-		public static function list( string $context = null ) {
+		public static function list( ?string $context = null ) {
 			global $WORKSPACE_TASK_DIR;
 			$tasksDir = $WORKSPACE_TASK_DIR;
 

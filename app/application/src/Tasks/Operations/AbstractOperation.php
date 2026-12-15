@@ -6,7 +6,7 @@
 
 		private ?\Tasks\Task $task = null;
 
-		public function __construct( \Tasks\Task $task = null ) {
+		public function __construct( ?\Tasks\Task $task = null ) {
 			if ( !is_null($task) ) {
 				$this->setTask($task);
 			}
@@ -33,7 +33,7 @@
 
 
 
-		public function setTask( \Tasks\Task $task ) {
+		public function setTask( ?\Tasks\Task $task ) {
 			$this->task = $task;
 		}
 		public function getTask() {

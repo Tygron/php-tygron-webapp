@@ -4,18 +4,18 @@
 
 	class Renderer {
 
-		public static function renderFromFile( string $file, array $data = null ) {
+		public static function renderFromFile( string $file, ?array $data = null ) {
 			$asset = \Assets\AssetReader::getAsset( $file, null );
 			return self::renderFromTemplate($asset, $data);
 		}
 
-		public static function renderFromTemplate( string $template, array $data = null) {
+		public static function renderFromTemplate( string $template, ?array $data = null) {
 			$asset = self::populate( $template, $data );
 			$asset = self::clean( $asset );
 			return $asset;
 		}
 
-		public static function populate( string $asset = null, array $data = null ) {
+		public static function populate( ?string $asset = null, ?array $data = null ) {
 			if ( is_null($data) ) {
 				return $asset;
 			}
@@ -46,7 +46,7 @@
 			return $value;
 		}
 
-		private static function computeReplaceAsArray( $asset, $key, $value, array $context = null ) {
+		private static function computeReplaceAsArray( $asset, $key, $value, ?array $context = null ) {
 			//{% for item in items %}{% include 'template_per_element.html' with { item: item } only %}{% endfor %}
 
 			// Pattern to capture:
@@ -81,7 +81,7 @@
 
 		}
 
-		private static function computeReplaceSimple( $asset, $key, $value, array $context = null ) {
+		private static function computeReplaceSimple( $asset, $key, $value, ?array $context = null ) {
 			$asset = preg_replace('/{{(\s)*'.$key.'(\s)*}}/', $value ?? '', $asset);
 			return $asset;
 		}
