@@ -1,6 +1,6 @@
 <?php
 
-	function get_html( string $fileName = null ) {
+	function get_html( ?string $fileName = null ) {
 		global $APP_HTML_DIR, $CUSTOM_HTML_DIR;
 
 		if (file_exists(\Utils\Files::makePath([$CUSTOM_HTML_DIR, $fileName]))) {

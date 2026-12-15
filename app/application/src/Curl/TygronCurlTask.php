@@ -15,7 +15,7 @@
 			$this->setLockSettings(self::$tygronLockName, self::$tygronRetries, self::$tygronCooldownTimeInSeconds);
 		}
 
-		public function setCredentials( string $username, string $password, string $mfa = null ) {
+		public function setCredentials( string $username, string $password, ?string $mfa = null ) {
 			$auth = $username.':'.$password;
 			if ( !empty($mfa) ) {
 				$auth.=':'.$mfa;
@@ -47,7 +47,7 @@
 			return in_array( $this->getStatus(), [401, 403]);
 		}
 
-		public static function get( array|string $credentials, string $platform, string $path, string|array $data = null, bool $json = true ) {
+		public static function get( array|string $credentials, string $platform, string $path, string|array|null $data = null, ?bool $json = true ) {
 			$curlTask = new static();
 
 			$curlTask
@@ -66,7 +66,7 @@
 			return $curlTask;
 		}
 
-                public static function post( array|string $credentials, string $platform, string $path, string|array $data = null, bool $json = true ) {
+                public static function post( array|string $credentials, string $platform, string $path, string|array|null $data = null, ?bool $json = true ) {
 			$curlTask = new static();
 
                         $curlTask

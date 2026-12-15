@@ -6,7 +6,7 @@
 	$HEADERS = null;
 
 	if ( !function_exists('get_clean_user_input') ) {
-		function get_clean_user_input( $key, string $whitelist = null ) {
+		function get_clean_user_input( $key, ?string $whitelist = null ) {
 			global $_INPUTS, $SAFE_CHARACTERS;
 			$whitelist = $whitelist ?? $SAFE_CHARACTERS;
 
@@ -19,7 +19,7 @@
 	}
 
 	if ( !function_exists('clean_user_input') ) {
-		function clean_user_input( $value, string $whitelist = null ) {
+		function clean_user_input( $value, ?string $whitelist = null ) {
 			global $SAFE_CHARACTERS;
 			$whitelist = $whitelist ?? $SAFE_CHARACTERS;
 
@@ -33,7 +33,7 @@
 	}
 
 	if ( !function_exists('get_clean_header_input') ) {
-		function get_clean_header_input( $key, string $whitelist = null ) {
+		function get_clean_header_input( $key, ?string $whitelist = null ) {
 			global $_HEADERS, $SAFE_CHARACTERS;
 			$whitelist = $whitelist ?? $SAFE_CHARACTERS;
 

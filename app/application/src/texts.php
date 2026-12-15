@@ -2,7 +2,7 @@
 
 	$_TEXTS = [];
 
-	function get_text(string $text = null, array $params = [], string $lang = null) {
+	function get_text(?string $text = null, array $params = [], ?string $lang = null) {
 		global $LANGUAGE_DEFAULT;
 
 		$lang = $lang ?? $LANGUAGE_DEFAULT;

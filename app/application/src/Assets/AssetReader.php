@@ -11,12 +11,12 @@
 			self::_addAssetSourceDir($sources, $publicSource);
 		}
 
-		public static function getAsset( string|array $assetNames, string $assetType = null ) {
+		public static function getAsset( string|array $assetNames, ?string $assetType = null ) {
 			$assetType ??= self::_estimateAssetType($assetNames);
 			return self::getPrivateAsset( $assetNames, $assetType );
 		}
 
-		public static function getPublicAsset( string|array $assetNames, string $assetType = null ) {
+		public static function getPublicAsset( string|array $assetNames, ?string $assetType = null ) {
 			$assetType ??= self::_estimateAssetType($assetNames);
 			$sources = self::getAssetSources(
 					$assetType,
@@ -25,7 +25,7 @@
 			return self::_getAsset( $assetNames, $assetType, $sources );
 		}
 
-		public static function getPrivateAsset( string|array $assetNames, string $assetType = null) {
+		public static function getPrivateAsset( string|array $assetNames, ?string $assetType = null) {
 			$assetType ??= self::_estimateAssetType($assetNames);
 			$sources = self::getAssetSources(
 					$assetType,
@@ -34,7 +34,7 @@
 			return self::_getAsset( $assetNames, $assetType, $sources );
 		}
 
-		public static function getAssetSources( string $assetType = null, string|array $assetDir = null) {
+		public static function getAssetSources( ?string $assetType = null, string|array|null $assetDir = null) {
 			if ( is_null($assetDir) ) {
 				$assetDir = self::$DEFAULT_PUBLIC_ASSET_DIR;
 			}
@@ -79,7 +79,7 @@
 			throw new \Exception( get_text('Asset not found in %s location(s): %s', [count($assetSources), implode(', ', $assetNames)] ));
 		}
 
-		protected static function _getAssetSources( string $assetType = null, string|array $assetDir ) {
+		protected static function _getAssetSources( ?string $assetType, string|array $assetDir ) {
 			$results = [];
 			if ( is_string($assetDir) ) {
 				$assetDir = [$assetDir];
@@ -96,7 +96,7 @@
 			return $results;
 		}
 
-		protected static function _addAssetSourceDir( array| string $sources, bool $publicSource = true ) {
+		protected static function _addAssetSourceDir( array|string $sources, bool $publicSource = true ) {
 			if ( !is_array($sources) ) {
 				$sources = [$sources];
 			}
