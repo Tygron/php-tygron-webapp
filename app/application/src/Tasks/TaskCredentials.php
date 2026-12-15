@@ -8,7 +8,7 @@
 
 		//* Used/relied on *//
 
-		public static function credentialsToFile( string $fileName, string|bool $useDefaultCredentials = false, string $platform = null, string $username = null, string $password = null, string $mfa = null ) {
+		public static function credentialsToFile( string $fileName, string|bool|null $useDefaultCredentials = false, ?string $platform = null, ?string $username = null, ?string $password = null, ?string $mfa = null ) {
 			self::validateCredentials( $useDefaultCredentials, $platform, $username, $password, $mfa );
 
 			if ( !empty($username) && !empty($password) && !empty($platform) ) {
@@ -21,7 +21,7 @@
 			}
 		}
 
-		public static function validateCredentials( string|bool $useDefaultCredentials = false, string $platform = null, string $username = null, string $password = null, string $mfa = null ) {
+		public static function validateCredentials( string|bool $useDefaultCredentials = false, ?string $platform = null, ?string $username = null, ?string $password = null, ?string $mfa = null ) {
 			if ( $useDefaultCredentials ) {
 				$defaultCredentialsFileName = self::getDefaultCredentialsFileName($useDefaultCredentials);
 				if ( is_null($defaultCredentialsFileName) ) {
@@ -68,7 +68,7 @@
 			}
 		}
 
-		public static function createCredentialsFile( string $fileName, string $platform, string $username, string $password, string $mfa = null ) {
+		public static function createCredentialsFile( string $fileName, string $platform, string $username, string $password, ?string $mfa = null ) {
 			global $WORKSPACE_CREDENTIALS_DIR;
 
 			if ( self::isDefaultCredentialsFile($fileName) ) {
@@ -130,7 +130,7 @@
 		}
 
 
-		public static function getDefaultCredentialsFileName( bool|string $fileName = null ) {
+		public static function getDefaultCredentialsFileName( bool|string|null $fileName = null ) {
 			global $CREDENTIALS_FILE_DEFAULT;
 			if ( is_bool($fileName) ) {
 				$fileName = $CREDENTIALS_FILE_DEFAULT;
